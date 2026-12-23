@@ -1,5 +1,5 @@
-namespace Project.V12.Lib.Models;
-
+﻿namespace Project.V12.Lib.Models
+{
 /// <summary>Допустимые границы характеристик персональной ЭВМ.</summary>
 public static class ComputerLimits
 {
@@ -17,4 +17,5 @@ public static class ComputerLimits
 
     public static readonly DateTime MinReleaseDate = new(1970, 1, 1);
     public static readonly DateTime MaxReleaseDate = new(2100, 12, 31);
+}
 }

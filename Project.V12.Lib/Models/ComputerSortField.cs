@@ -1,5 +1,5 @@
-namespace Project.V12.Lib.Models;
-
+﻿namespace Project.V12.Lib.Models
+{
 /// <summary>Поле, по которому выполняется сортировка реестра.</summary>
 public enum ComputerSortField
 {
@@ -16,4 +16,5 @@ public enum ComputerSortField
     SellerAddress,
     SellerPhone,
     SellerNote
+}
 }

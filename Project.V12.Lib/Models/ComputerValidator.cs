@@ -1,7 +1,7 @@
-using System.Globalization;
+﻿using System.Globalization;
 
-namespace Project.V12.Lib.Models;
-
+namespace Project.V12.Lib.Models
+{
 /// <summary>Проверка корректности записи перед сохранением.</summary>
 public static class ComputerValidator
 {
@@ -42,4 +42,5 @@ public static class ComputerValidator
     }
 
     public static bool IsValid(Computer computer) => Validate(computer).Count == 0;
+}
 }

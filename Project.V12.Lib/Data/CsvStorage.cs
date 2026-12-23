@@ -1,9 +1,9 @@
-using System.Globalization;
+﻿using System.Globalization;
 using System.Text;
 using Project.V12.Lib.Models;
 
-namespace Project.V12.Lib.Data;
-
+namespace Project.V12.Lib.Data
+{
 /// <summary>
 /// Чтение и запись реестра персональных ЭВМ в CSV (разделитель «;», кодировка UTF-8).
 /// Поля с разделителем, кавычками или переводом строки заключаются в кавычки.
@@ -148,7 +148,7 @@ public static class CsvStorage
     }
 
     /// <summary>Экранирует одно поле для CSV: удваивает кавычки и заключает поле в кавычки при необходимости.</summary>
-    public static string EscapeField(string? value)
+    public static string EscapeField(string value)
     {
         value ??= string.Empty;
         var needsQuotes = value.IndexOfAny(new[] { Delimiter, '"', '\r', '\n' }) >= 0;
@@ -271,4 +271,5 @@ public static class CsvStorage
         throw new InvalidDataException(
             $"Строка {lineNumber}: поле «ReleaseDate» должно быть датой в формате ГГГГ-ММ-ДД, получено «{raw}».");
     }
+}
 }

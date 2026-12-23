@@ -1,11 +1,11 @@
-using Project.V12.Lib.Models;
+﻿using Project.V12.Lib.Models;
 
-namespace Project.V12.Lib.Services;
-
+namespace Project.V12.Lib.Services
+{
 /// <summary>Поиск записей по тексту в строковых характеристиках.</summary>
 public static class ComputerSearchService
 {
-    public static List<Computer> Search(IEnumerable<Computer> computers, string? query)
+    public static List<Computer> Search(IEnumerable<Computer> computers, string query)
     {
         ArgumentNullException.ThrowIfNull(computers);
 
@@ -31,4 +31,5 @@ public static class ComputerSearchService
             || computer.SellerPhone.Contains(query, comparison)
             || computer.SellerNote.Contains(query, comparison);
     }
+}
 }

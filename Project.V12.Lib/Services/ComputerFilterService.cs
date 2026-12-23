@@ -1,7 +1,7 @@
-using Project.V12.Lib.Models;
+﻿using Project.V12.Lib.Models;
 
-namespace Project.V12.Lib.Services;
-
+namespace Project.V12.Lib.Services
+{
 /// <summary>Отбор записей по набору критериев (диапазоны включительные).</summary>
 public static class ComputerFilterService
 {
@@ -42,4 +42,5 @@ public static class ComputerFilterService
 
         return true;
     }
+}
 }

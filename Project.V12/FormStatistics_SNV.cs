@@ -1,10 +1,10 @@
-﻿using System.Globalization;
+using System.Globalization;
 using System.Windows.Forms.DataVisualization.Charting;
 using Project.V12.Lib.Models;
 using Project.V12.Lib.Services;
 
-namespace Project.V12;
-
+namespace Project.V12
+{
 public partial class FormStatistics_SNV : Form
 {
     private const string ChartAreaId = "chartAreaStatistics_SNV";
@@ -153,7 +153,7 @@ public partial class FormStatistics_SNV : Form
             $"Средний объём накопителя: {StatisticsService.AverageStorageGB(_computers).ToString("0", _culture)} ГБ";
     }
 
-    private void comboBoxChartType_SNV_SelectedIndexChanged(object? sender, EventArgs e)
+    private void comboBoxChartType_SNV_SelectedIndexChanged(object sender, EventArgs e)
     {
         UpdateChart();
     }
@@ -231,7 +231,8 @@ public partial class FormStatistics_SNV : Form
         var maximum = points.Max(point => point.Value);
         if (integerScale)
         {
-            var (axisMaximum, interval) = GetIntegerAxisScale(maximum);
+            double interval;
+            double axisMaximum = GetIntegerAxisScale(maximum, out interval);
             chartArea.AxisY.Minimum = 0;
             chartArea.AxisY.Maximum = axisMaximum;
             chartArea.AxisY.Interval = interval;
@@ -239,7 +240,8 @@ public partial class FormStatistics_SNV : Form
         }
         else
         {
-            var (axisMaximum, interval) = GetPriceAxisScale(maximum);
+            double interval;
+            double axisMaximum = GetPriceAxisScale(maximum, out interval);
             chartArea.AxisY.Minimum = 0;
             chartArea.AxisY.Maximum = axisMaximum;
             chartArea.AxisY.Interval = interval;
@@ -247,10 +249,13 @@ public partial class FormStatistics_SNV : Form
         }
     }
 
-    private static (double Maximum, double Interval) GetIntegerAxisScale(double maximum)
+    private static double GetIntegerAxisScale(double maximum, out double interval)
     {
         if (double.IsNaN(maximum) || maximum <= 0)
-            return (4, 1);
+        {
+            interval = 1;
+            return 4;
+        }
 
         var requiredStep = maximum / 4.0;
         var magnitude = Math.Pow(10, Math.Floor(Math.Log10(requiredStep)));
@@ -263,13 +268,17 @@ public partial class FormStatistics_SNV : Form
         else niceStep = 10;
 
         var step = Math.Max(1, niceStep * magnitude);
-        return (step * 4, step);
+        interval = step;
+        return step * 4;
     }
 
-    private static (double Maximum, double Interval) GetPriceAxisScale(double maximum)
+    private static double GetPriceAxisScale(double maximum, out double interval)
     {
         if (double.IsNaN(maximum) || maximum <= 0)
-            return (1, 0.25);
+        {
+            interval = 0.25;
+            return 1;
+        }
 
         var magnitude = Math.Pow(10, Math.Floor(Math.Log10(maximum)));
         var normalized = maximum / magnitude;
@@ -281,6 +290,8 @@ public partial class FormStatistics_SNV : Form
         else niceMaximum = 10;
 
         niceMaximum *= magnitude;
-        return (niceMaximum, niceMaximum / 4.0);
+        interval = niceMaximum / 4.0;
+        return niceMaximum;
     }
+}
 }

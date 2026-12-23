@@ -1,7 +1,7 @@
-using Project.V12.Lib.Models;
+﻿using Project.V12.Lib.Models;
 
-namespace Project.V12.Lib.Services;
-
+namespace Project.V12.Lib.Services
+{
 /// <summary>Статистические показатели по набору персональных ЭВМ.</summary>
 public static class StatisticsService
 {
@@ -64,4 +64,5 @@ public static class StatisticsService
         ArgumentNullException.ThrowIfNull(computers);
         return computers.Average(computer => computer.StorageGB);
     }
+}
 }

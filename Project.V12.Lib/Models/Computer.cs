@@ -1,5 +1,5 @@
-namespace Project.V12.Lib.Models;
-
+﻿namespace Project.V12.Lib.Models
+{
 /// <summary>
 /// Запись реестра персональных ЭВМ вместе со сведениями о фирме-реализаторе.
 /// </summary>
@@ -45,4 +45,5 @@ public sealed class Computer
 
     /// <summary>Создаёт независимую копию записи.</summary>
     public Computer Clone() => (Computer)MemberwiseClone();
+}
 }

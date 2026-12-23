@@ -1,13 +1,13 @@
-namespace Project.V12.Lib.Models;
-
+﻿namespace Project.V12.Lib.Models
+{
 /// <summary>
 /// Критерии отбора записей. <c>null</c> в строковых полях означает «любое значение».
 /// Границы диапазонов включительные.
 /// </summary>
 public sealed class ComputerFilter
 {
-    public string? Manufacturer { get; set; }
-    public string? CpuType { get; set; }
+    public string Manufacturer { get; set; }
+    public string CpuType { get; set; }
 
     public double ClockFrom { get; set; } = 0;
     public double ClockTo { get; set; } = ComputerLimits.MaxClockGHz;
@@ -25,4 +25,5 @@ public sealed class ComputerFilter
     public DateTime? ReleaseTo { get; set; }
 
     public ComputerFilter Clone() => (ComputerFilter)MemberwiseClone();
+}
 }

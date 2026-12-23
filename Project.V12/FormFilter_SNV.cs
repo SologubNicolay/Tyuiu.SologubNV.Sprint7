@@ -1,12 +1,12 @@
 ﻿using Project.V12.Lib.Models;
 
-namespace Project.V12;
-
+namespace Project.V12
+{
 public partial class FormFilter_SNV : Form
 {
     private readonly ComputerFilter _sourceFilter;
 
-    public ComputerFilter? ResultFilter { get; private set; }
+    public ComputerFilter ResultFilter { get; private set; }
 
     public FormFilter_SNV()
     {
@@ -115,7 +115,7 @@ public partial class FormFilter_SNV : Form
         dateTimePickerReleaseTo_SNV.Value = _sourceFilter.ReleaseTo ?? ComputerLimits.MaxReleaseDate;
     }
 
-    private static int FindValueIndex(ComboBox comboBox, string? value)
+    private static int FindValueIndex(ComboBox comboBox, string value)
     {
         if (string.IsNullOrWhiteSpace(value))
             return 0;
@@ -132,13 +132,13 @@ public partial class FormFilter_SNV : Form
     private static decimal Clamp(decimal value, NumericUpDown control) =>
         Math.Min(Math.Max(value, control.Minimum), control.Maximum);
 
-    private void checkBoxReleasePeriod_SNV_CheckedChanged(object? sender, EventArgs e)
+    private void checkBoxReleasePeriod_SNV_CheckedChanged(object sender, EventArgs e)
     {
         dateTimePickerReleaseFrom_SNV.Enabled = checkBoxReleasePeriod_SNV.Checked;
         dateTimePickerReleaseTo_SNV.Enabled = checkBoxReleasePeriod_SNV.Checked;
     }
 
-    private void buttonResetFilterDialog_SNV_Click(object? sender, EventArgs e)
+    private void buttonResetFilterDialog_SNV_Click(object sender, EventArgs e)
     {
         comboBoxManufacturerFilter_SNV.SelectedIndex = 0;
         comboBoxCpuTypeFilter_SNV.SelectedIndex = 0;
@@ -155,7 +155,7 @@ public partial class FormFilter_SNV : Form
         dateTimePickerReleaseTo_SNV.Value = ComputerLimits.MaxReleaseDate;
     }
 
-    private void buttonApplyFilter_SNV_Click(object? sender, EventArgs e)
+    private void buttonApplyFilter_SNV_Click(object sender, EventArgs e)
     {
         if (!ValidateRanges())
             return;
@@ -179,7 +179,7 @@ public partial class FormFilter_SNV : Form
         DialogResult = DialogResult.OK;
     }
 
-    private static string? SelectedText(ComboBox comboBox) =>
+    private static string SelectedText(ComboBox comboBox) =>
         comboBox.SelectedIndex > 0 ? comboBox.SelectedItem?.ToString() : null;
 
     private bool ValidateRanges()
@@ -208,4 +208,5 @@ public partial class FormFilter_SNV : Form
     {
 
     }
+}
 }

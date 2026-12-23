@@ -1,13 +1,13 @@
 ﻿using Project.V12.Lib.Models;
 
-namespace Project.V12;
-
+namespace Project.V12
+{
 public partial class FormComputerEdit_SNV : Form
 {
-    private Computer _computer = new();
+    private Computer _computer = new Computer();
     private bool _isEditMode;
 
-    public Computer? ResultComputer { get; private set; }
+    public Computer ResultComputer { get; private set; }
 
     public FormComputerEdit_SNV()
     {
@@ -100,7 +100,7 @@ public partial class FormComputerEdit_SNV : Form
         _computer.SellerNote = textBoxSellerNote_SNV.Text.Trim();
     }
 
-    private void buttonSaveEdit_SNV_Click(object? sender, EventArgs e)
+    private void buttonSaveEdit_SNV_Click(object sender, EventArgs e)
     {
         ReadControlsIntoComputer();
         var errors = ComputerValidator.Validate(_computer);
@@ -124,4 +124,5 @@ public partial class FormComputerEdit_SNV : Form
 
     private static DateTime Clamp(DateTime value, DateTime minimum, DateTime maximum) =>
         value < minimum ? minimum : value > maximum ? maximum : value;
+}
 }

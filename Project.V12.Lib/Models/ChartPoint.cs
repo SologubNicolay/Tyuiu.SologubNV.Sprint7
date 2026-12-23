@@ -1,5 +1,5 @@
-namespace Project.V12.Lib.Models;
-
+﻿namespace Project.V12.Lib.Models
+{
 /// <summary>Один столбец диаграммы: подпись и числовое значение.</summary>
 public sealed class ChartPoint
 {
@@ -15,4 +15,5 @@ public sealed class ChartPoint
 
     public string Label { get; set; } = string.Empty;
     public double Value { get; set; }
+}
 }

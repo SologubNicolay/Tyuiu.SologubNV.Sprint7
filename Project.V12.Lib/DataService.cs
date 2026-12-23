@@ -1,9 +1,9 @@
-using Project.V12.Lib.Data;
+﻿using Project.V12.Lib.Data;
 using Project.V12.Lib.Models;
 using Project.V12.Lib.Services;
 
-namespace Project.V12.Lib;
-
+namespace Project.V12.Lib
+{
 /// <summary>Точка входа в функционал библиотеки: короткие методы-обёртки над сервисами.</summary>
 public class DataService
 {
@@ -11,7 +11,7 @@ public class DataService
 
     public void Save(string path, IEnumerable<Computer> computers) => CsvStorage.Save(path, computers);
 
-    public List<Computer> Search(IEnumerable<Computer> computers, string? query) =>
+    public List<Computer> Search(IEnumerable<Computer> computers, string query) =>
         ComputerSearchService.Search(computers, query);
 
     public List<Computer> ApplyFilter(IEnumerable<Computer> computers, ComputerFilter filter) =>
@@ -48,4 +48,5 @@ public class DataService
 
     public List<ChartPoint> PriceHistogram(IEnumerable<Computer> computers, int bucketCount = 5) =>
         ChartDataService.PriceHistogram(computers, bucketCount);
+}
 }

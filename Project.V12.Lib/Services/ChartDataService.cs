@@ -1,8 +1,8 @@
-using System.Globalization;
+﻿using System.Globalization;
 using Project.V12.Lib.Models;
 
-namespace Project.V12.Lib.Services;
-
+namespace Project.V12.Lib.Services
+{
 /// <summary>Подготовка данных для столбчатой диаграммы и гистограммы.</summary>
 public static class ChartDataService
 {
@@ -80,4 +80,5 @@ public static class ChartDataService
 
         return result;
     }
+}
 }

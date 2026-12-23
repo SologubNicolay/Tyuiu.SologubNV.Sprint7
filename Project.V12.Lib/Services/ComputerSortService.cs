@@ -1,7 +1,7 @@
-using Project.V12.Lib.Models;
+﻿using Project.V12.Lib.Models;
 
-namespace Project.V12.Lib.Services;
-
+namespace Project.V12.Lib.Services
+{
 /// <summary>Сортировка записей по выбранному полю. При равенстве ключей порядок определяется по Id.</summary>
 public static class ComputerSortService
 {
@@ -35,7 +35,7 @@ public static class ComputerSortService
         IEnumerable<Computer> computers,
         Func<Computer, TKey> keySelector,
         bool ascending,
-        IComparer<TKey>? comparer = null)
+        IComparer<TKey> comparer = null)
     {
         var ordered = ascending
             ? computers.OrderBy(keySelector, comparer)
@@ -43,4 +43,5 @@ public static class ComputerSortService
 
         return ordered.ThenBy(computer => computer.Id).ToList();
     }
+}
 }

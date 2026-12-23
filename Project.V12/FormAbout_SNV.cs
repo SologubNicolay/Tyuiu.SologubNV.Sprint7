@@ -1,5 +1,5 @@
-﻿namespace Project.V12;
-
+﻿namespace Project.V12
+{
 public partial class FormAbout_SNV : Form
 {
     public FormAbout_SNV()
@@ -11,4 +11,5 @@ public partial class FormAbout_SNV : Form
     {
 
     }
+}
 }

@@ -3,18 +3,18 @@ using Project.V12.Lib.Data;
 using Project.V12.Lib.Models;
 using Project.V12.Lib.Services;
 
-namespace Project.V12;
-
+namespace Project.V12
+{
 public partial class FormMain_SNV : Form
 {
     private readonly CultureInfo _culture = CultureInfo.CurrentCulture;
 
-    private List<Computer> _allComputers = new();
-    private List<Computer> _visibleComputers = new();
-    private ComputerFilter _filter = new();
+    private List<Computer> _allComputers = new List<Computer>();
+    private List<Computer> _visibleComputers = new List<Computer>();
+    private ComputerFilter _filter = new ComputerFilter();
     private ComputerSortField _sortField = ComputerSortField.Id;
     private bool _sortAscending = true;
-    private string? _currentFilePath;
+    private string _currentFilePath;
     private bool _isDirty;
     private bool _isDemoData;
     private bool _suppressViewEvents;
@@ -31,7 +31,6 @@ public partial class FormMain_SNV : Form
         base.OnLoad(e);
         TryLoadDemoData();
     }
-
     private void TryLoadDemoData()
     {
         var demoPath = Path.Combine(AppContext.BaseDirectory, "Data", "computers.csv");
@@ -61,51 +60,36 @@ public partial class FormMain_SNV : Form
 
     private void SetMainHints()
     {
-        toolTipHints_SNV.SetToolTip(
-            textBoxSearch_SNV,
-            "Введите часть названия изготовителя, модели, процессора, продавца, адреса, телефона или примечания. Поиск идёт сразу при вводе, без учёта регистра.");
+        toolTipHints_SNV.SetToolTip(textBoxSearch_SNV,
+         "Введите часть названия изготовителя, модели, процессора, продавца, адреса, телефона или примечания. Поиск идёт сразу при вводе, без учёта регистра.");
         toolTipHints_SNV.SetToolTip(buttonSearch_SNV, "Применить поиск и перейти к таблице.");
-        toolTipHints_SNV.SetToolTip(
-            buttonFilter_SNV,
-            "Открыть окно фильтра: изготовитель, тип процессора, диапазоны частоты, ОЗУ, накопителя, цены и период даты выпуска.");
         toolTipHints_SNV.SetToolTip(buttonClearSearch_SNV, "Очистить поле быстрого поиска.");
-        toolTipHints_SNV.SetToolTip(
-            dataGridViewComputers_SNV,
-            "Реестр персональных ЭВМ. Щелчок по заголовку столбца сортирует таблицу, двойной щелчок по строке открывает запись для редактирования.");
+        toolTipHints_SNV.SetToolTip(dataGridViewComputers_SNV,
+        "Реестр персональных ЭВМ. Щелчок по заголовку столбца сортирует таблицу, двойной щелчок по строке открывает запись для редактирования.");
     }
-
-    
-
     private void ApplyView(int? preferredSelectionId = null)
     {
         var selectedId = preferredSelectionId ?? GetSelectedComputer()?.Id;
-
         var result = ComputerSearchService.Search(_allComputers, textBoxSearch_SNV.Text);
         result = ComputerFilterService.Apply(result, _filter);
         result = ComputerSortService.Sort(result, _sortField, _sortAscending);
         _visibleComputers = result;
-
         RefreshGrid(selectedId);
         UpdateStatus();
         UpdateWindowTitle();
     }
-
-    private Computer? GetSelectedComputer() =>
-        dataGridViewComputers_SNV.CurrentRow?.Tag as Computer;
-
+    private Computer GetSelectedComputer() =>  dataGridViewComputers_SNV.CurrentRow?.Tag as Computer;
     private void RefreshGrid(int? selectedId)
     {
         _suppressViewEvents = true;
         try
         {
             dataGridViewComputers_SNV.Rows.Clear();
-
             foreach (DataGridViewColumn column in dataGridViewComputers_SNV.Columns)
                 column.HeaderCell.SortGlyphDirection = SortOrder.None;
 
             var sortedColumn = GetColumnForSortField(_sortField);
-            if (sortedColumn is not null)
-                sortedColumn.HeaderCell.SortGlyphDirection = _sortAscending ? SortOrder.Ascending : SortOrder.Descending;
+            if (sortedColumn is not null)  sortedColumn.HeaderCell.SortGlyphDirection = _sortAscending ? SortOrder.Ascending : SortOrder.Descending;
 
             foreach (var computer in _visibleComputers)
             {
@@ -199,7 +183,7 @@ public partial class FormMain_SNV : Form
         _ => field.ToString()
     };
 
-    private static ComputerSortField? GetSortFieldForColumn(string? columnName) => columnName switch
+    private static ComputerSortField? GetSortFieldForColumn(string columnName) => columnName switch
     {
         "dataGridViewTextBoxColumnId_SNV" => ComputerSortField.Id,
         "dataGridViewTextBoxColumnManufacturer_SNV" => ComputerSortField.Manufacturer,
@@ -217,7 +201,7 @@ public partial class FormMain_SNV : Form
         _ => null
     };
 
-    private DataGridViewColumn? GetColumnForSortField(ComputerSortField field) => field switch
+    private DataGridViewColumn GetColumnForSortField(ComputerSortField field) => field switch
     {
         ComputerSortField.Id => dataGridViewTextBoxColumnId_SNV,
         ComputerSortField.Manufacturer => dataGridViewTextBoxColumnManufacturer_SNV,
@@ -235,14 +219,14 @@ public partial class FormMain_SNV : Form
         _ => null
     };
 
-    private void dataGridViewComputers_SNV_SelectionChanged(object? sender, EventArgs e)
+    private void dataGridViewComputers_SNV_SelectionChanged(object sender, EventArgs e)
     {
         if (_suppressViewEvents)
             return;
         UpdateSelectionState();
     }
 
-    private void dataGridViewComputers_SNV_ColumnHeaderMouseClick(object? sender, DataGridViewCellMouseEventArgs e)
+    private void dataGridViewComputers_SNV_ColumnHeaderMouseClick(object sender, DataGridViewCellMouseEventArgs e)
     {
         if (e.ColumnIndex < 0 || e.ColumnIndex >= dataGridViewComputers_SNV.Columns.Count)
             return;
@@ -264,7 +248,7 @@ public partial class FormMain_SNV : Form
         ApplyView(selectedId);
     }
 
-    private void dataGridViewComputers_SNV_CellDoubleClick(object? sender, DataGridViewCellEventArgs e)
+    private void dataGridViewComputers_SNV_CellDoubleClick(object sender, DataGridViewCellEventArgs e)
     {
         if (e.RowIndex < 0 || e.RowIndex >= dataGridViewComputers_SNV.Rows.Count)
             return;
@@ -275,20 +259,20 @@ public partial class FormMain_SNV : Form
 
     
 
-    private void textBoxSearch_SNV_TextChanged(object? sender, EventArgs e)
+    private void textBoxSearch_SNV_TextChanged(object sender, EventArgs e)
     {
         if (_suppressViewEvents)
             return;
         ApplyView(GetSelectedComputer()?.Id);
     }
 
-    private void Search_Click(object? sender, EventArgs e)
+    private void Search_Click(object sender, EventArgs e)
     {
         ApplyView(GetSelectedComputer()?.Id);
         dataGridViewComputers_SNV.Focus();
     }
 
-    private void ClearSearch_Click(object? sender, EventArgs e)
+    private void ClearSearch_Click(object sender, EventArgs e)
     {
         if (textBoxSearch_SNV.Text.Length > 0)
             textBoxSearch_SNV.Clear();
@@ -297,7 +281,7 @@ public partial class FormMain_SNV : Form
         dataGridViewComputers_SNV.Focus();
     }
 
-    private void Filter_Click(object? sender, EventArgs e)
+    private void Filter_Click(object sender, EventArgs e)
     {
         using var dialog = new FormFilter_SNV(_filter, _allComputers);
         if (dialog.ShowDialog(this) != DialogResult.OK || dialog.ResultFilter is null)
@@ -307,7 +291,7 @@ public partial class FormMain_SNV : Form
         ApplyView(GetSelectedComputer()?.Id);
     }
 
-    private void ResetFilter_Click(object? sender, EventArgs e)
+    private void ResetFilter_Click(object sender, EventArgs e)
     {
         _filter = new ComputerFilter();
         _sortField = ComputerSortField.Id;
@@ -325,13 +309,9 @@ public partial class FormMain_SNV : Form
 
         ApplyView();
     }
-
-    
-
-    private void OpenFile_Click(object? sender, EventArgs e)
+    private void OpenFile_Click(object sender, EventArgs e)
     {
-        if (!ConfirmSaveChanges())
-            return;
+        if (!ConfirmSaveChanges()) return;
 
         var directory = _currentFilePath is not null ? Path.GetDirectoryName(_currentFilePath) : null;
         if (string.IsNullOrEmpty(directory) || !Directory.Exists(directory))
@@ -380,16 +360,14 @@ public partial class FormMain_SNV : Form
         }
     }
 
-    private void SaveFile_Click(object? sender, EventArgs e)
+    private void SaveFile_Click(object sender, EventArgs e)
     {
         SaveData();
     }
-
-    private void SaveFileAs_Click(object? sender, EventArgs e)
+    private void SaveFileAs_Click(object sender, EventArgs e)
     {
         SaveDataAs();
     }
-
     private bool SaveData()
     {
         if (_currentFilePath is null)
@@ -400,7 +378,6 @@ public partial class FormMain_SNV : Form
         UpdateWindowTitle();
         return true;
     }
-
     private bool SaveDataAs()
     {
         var directory = _currentFilePath is not null ? Path.GetDirectoryName(_currentFilePath) : null;
@@ -430,7 +407,6 @@ public partial class FormMain_SNV : Form
         UpdateWindowTitle();
         return true;
     }
-
     private bool SaveToFile(string path)
     {
         try
@@ -480,15 +456,11 @@ public partial class FormMain_SNV : Form
 
         base.OnFormClosing(e);
     }
-
-    private void Exit_Click(object? sender, EventArgs e)
+    private void Exit_Click(object sender, EventArgs e)
     {
         Close();
     }
-
-    
-
-    private void AddComputer_Click(object? sender, EventArgs e)
+    private void AddComputer_Click(object sender, EventArgs e)
     {
         var nextId = _allComputers.Count == 0 ? 1 : _allComputers.Max(computer => computer.Id) + 1;
         using var dialog = new FormComputerEdit_SNV(nextId);
@@ -510,8 +482,7 @@ public partial class FormMain_SNV : Form
                 MessageBoxIcon.Information);
         }
     }
-
-    private void EditComputer_Click(object? sender, EventArgs e)
+    private void EditComputer_Click(object sender, EventArgs e)
     {
         var selected = GetSelectedComputer();
         if (selected is null)
@@ -539,7 +510,7 @@ public partial class FormMain_SNV : Form
         ApplyView(edited.Id);
     }
 
-    private void DeleteComputer_Click(object? sender, EventArgs e)
+    private void DeleteComputer_Click(object sender, EventArgs e)
     {
         var selected = GetSelectedComputer();
         if (selected is null)
@@ -573,10 +544,7 @@ public partial class FormMain_SNV : Form
             MessageBoxButtons.OK,
             MessageBoxIcon.Information);
     }
-
-    
-
-    private void ShowStatistics_Click(object? sender, EventArgs e)
+    private void ShowStatistics_Click(object sender, EventArgs e)
     {
         if (_visibleComputers.Count == 0)
         {
@@ -593,15 +561,16 @@ public partial class FormMain_SNV : Form
         form.ShowDialog(this);
     }
 
-    private void ShowUserGuide_Click(object? sender, EventArgs e)
+    private void ShowUserGuide_Click(object sender, EventArgs e)
     {
         using var form = new FormUserGuide_SNV();
         form.ShowDialog(this);
     }
 
-    private void ShowAbout_Click(object? sender, EventArgs e)
+    private void ShowAbout_Click(object sender, EventArgs e)
     {
         using var form = new FormAbout_SNV();
         form.ShowDialog(this);
     }
+}
 }
