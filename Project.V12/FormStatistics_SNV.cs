@@ -1,7 +1,6 @@
-using System.Globalization;
+﻿using System.Globalization;
 using System.Windows.Forms.DataVisualization.Charting;
-using Project.V12.Lib.Models;
-using Project.V12.Lib.Services;
+using Project.V12.Lib;
 
 namespace Project.V12
 {

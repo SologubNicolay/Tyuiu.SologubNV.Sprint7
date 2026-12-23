@@ -1,7 +1,5 @@
-﻿using System.Globalization;
-using Project.V12.Lib.Data;
-using Project.V12.Lib.Models;
-using Project.V12.Lib.Services;
+using System.Globalization;
+using Project.V12.Lib;
 
 namespace Project.V12
 {
@@ -159,8 +157,6 @@ public partial class FormMain_SNV : Form
     private void UpdateSelectionState()
     {
         var hasSelection = GetSelectedComputer() is not null;
-        toolStripButtonEdit_SNV.Enabled = hasSelection;
-        toolStripButtonDelete_SNV.Enabled = hasSelection;
         toolStripMenuItemEdit_SNV.Enabled = hasSelection;
         toolStripMenuItemDelete_SNV.Enabled = hasSelection;
     }

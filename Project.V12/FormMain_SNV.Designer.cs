@@ -40,10 +40,6 @@ namespace Project.V12
             toolStripButtonOpen_SNV = new ToolStripButton();
             toolStripButtonSave_SNV = new ToolStripButton();
             toolStripSeparatorSave_SNV = new ToolStripSeparator();
-            toolStripButtonAdd_SNV = new ToolStripButton();
-            toolStripButtonEdit_SNV = new ToolStripButton();
-            toolStripButtonDelete_SNV = new ToolStripButton();
-            toolStripSeparatorEdit_SNV = new ToolStripSeparator();
             toolStripButtonFilter_SNV = new ToolStripButton();
             toolStripButtonResetFilter_SNV = new ToolStripButton();
             toolStripButtonStatistics_SNV = new ToolStripButton();
@@ -182,7 +178,7 @@ namespace Project.V12
             // toolStripMain_SNV
             // 
             toolStripMain_SNV.GripStyle = ToolStripGripStyle.Hidden;
-            toolStripMain_SNV.Items.AddRange(new ToolStripItem[] { toolStripButtonOpen_SNV, toolStripButtonSave_SNV, toolStripSeparatorSave_SNV, toolStripButtonAdd_SNV, toolStripButtonEdit_SNV, toolStripButtonDelete_SNV, toolStripSeparatorEdit_SNV, toolStripButtonFilter_SNV, toolStripButtonResetFilter_SNV, toolStripButtonStatistics_SNV });
+            toolStripMain_SNV.Items.AddRange(new ToolStripItem[] { toolStripButtonOpen_SNV, toolStripButtonSave_SNV, toolStripSeparatorSave_SNV, toolStripButtonFilter_SNV, toolStripButtonResetFilter_SNV, toolStripButtonStatistics_SNV });
             toolStripMain_SNV.Location = new Point(0, 24);
             toolStripMain_SNV.Name = "toolStripMain_SNV";
             toolStripMain_SNV.Padding = new Padding(6, 2, 6, 2);
@@ -212,40 +208,6 @@ namespace Project.V12
             // 
             toolStripSeparatorSave_SNV.Name = "toolStripSeparatorSave_SNV";
             toolStripSeparatorSave_SNV.Size = new Size(6, 23);
-            // 
-            // toolStripButtonAdd_SNV
-            // 
-            toolStripButtonAdd_SNV.DisplayStyle = ToolStripItemDisplayStyle.Text;
-            toolStripButtonAdd_SNV.Name = "toolStripButtonAdd_SNV";
-            toolStripButtonAdd_SNV.Size = new Size(63, 20);
-            toolStripButtonAdd_SNV.Text = "Добавить";
-            toolStripButtonAdd_SNV.ToolTipText = "Добавить новую запись о персональной ЭВМ";
-            toolStripButtonAdd_SNV.Click += AddComputer_Click;
-            // 
-            // toolStripButtonEdit_SNV
-            // 
-            toolStripButtonEdit_SNV.DisplayStyle = ToolStripItemDisplayStyle.Text;
-            toolStripButtonEdit_SNV.Enabled = false;
-            toolStripButtonEdit_SNV.Name = "toolStripButtonEdit_SNV";
-            toolStripButtonEdit_SNV.Size = new Size(65, 20);
-            toolStripButtonEdit_SNV.Text = "Изменить";
-            toolStripButtonEdit_SNV.ToolTipText = "Редактировать выбранную запись (двойной щелчок по строке)";
-            toolStripButtonEdit_SNV.Click += EditComputer_Click;
-            // 
-            // toolStripButtonDelete_SNV
-            // 
-            toolStripButtonDelete_SNV.DisplayStyle = ToolStripItemDisplayStyle.Text;
-            toolStripButtonDelete_SNV.Enabled = false;
-            toolStripButtonDelete_SNV.Name = "toolStripButtonDelete_SNV";
-            toolStripButtonDelete_SNV.Size = new Size(55, 20);
-            toolStripButtonDelete_SNV.Text = "Удалить";
-            toolStripButtonDelete_SNV.ToolTipText = "Удалить выбранную запись";
-            toolStripButtonDelete_SNV.Click += DeleteComputer_Click;
-            // 
-            // toolStripSeparatorEdit_SNV
-            // 
-            toolStripSeparatorEdit_SNV.Name = "toolStripSeparatorEdit_SNV";
-            toolStripSeparatorEdit_SNV.Size = new Size(6, 23);
             // 
             // toolStripButtonFilter_SNV
             // 
@@ -606,10 +568,6 @@ namespace Project.V12
         private ToolStripButton toolStripButtonOpen_SNV;
         private ToolStripButton toolStripButtonSave_SNV;
         private ToolStripSeparator toolStripSeparatorSave_SNV;
-        private ToolStripButton toolStripButtonAdd_SNV;
-        private ToolStripButton toolStripButtonEdit_SNV;
-        private ToolStripButton toolStripButtonDelete_SNV;
-        private ToolStripSeparator toolStripSeparatorEdit_SNV;
         private ToolStripButton toolStripButtonFilter_SNV;
         private ToolStripButton toolStripButtonResetFilter_SNV;
         private ToolStripButton toolStripButtonStatistics_SNV;
